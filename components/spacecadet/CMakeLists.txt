@@ -1,0 +1,80 @@
+set(SC_ENGINE_SRCS
+    "engine/control.cpp"
+    "engine/GroupData.cpp"
+    "engine/fullscrn.cpp"
+    "engine/gdrv.cpp"
+    "engine/high_score.cpp"
+    "engine/loader.cpp"
+    "engine/maths.cpp"
+    "engine/nudge.cpp"
+    "engine/partman.cpp"
+    "engine/pb.cpp"
+    "engine/proj.cpp"
+    "engine/render.cpp"
+    "engine/score.cpp"
+    "engine/Sound.cpp"
+    "engine/TBall.cpp"
+    "engine/TBlocker.cpp"
+    "engine/TBumper.cpp"
+    "engine/TCircle.cpp"
+    "engine/TCollisionComponent.cpp"
+    "engine/TComponentGroup.cpp"
+    "engine/TDemo.cpp"
+    "engine/TDrain.cpp"
+    "engine/TEdgeManager.cpp"
+    "engine/TEdgeSegment.cpp"
+    "engine/TFlagSpinner.cpp"
+    "engine/TFlipper.cpp"
+    "engine/TFlipperEdge.cpp"
+    "engine/TGate.cpp"
+    "engine/THole.cpp"
+    "engine/timer.cpp"
+    "engine/TKickback.cpp"
+    "engine/TKickout.cpp"
+    "engine/TLight.cpp"
+    "engine/TLightBargraph.cpp"
+    "engine/TLightGroup.cpp"
+    "engine/TLightRollover.cpp"
+    "engine/TLine.cpp"
+    "engine/TOneway.cpp"
+    "engine/TPinballComponent.cpp"
+    "engine/TPinballTable.cpp"
+    "engine/TPlunger.cpp"
+    "engine/TPopupTarget.cpp"
+    "engine/TRamp.cpp"
+    "engine/TRollover.cpp"
+    "engine/TSink.cpp"
+    "engine/TSoloTarget.cpp"
+    "engine/TSound.cpp"
+    "engine/TTableLayer.cpp"
+    "engine/TTextBox.cpp"
+    "engine/TTextBoxMessage.cpp"
+    "engine/TTimer.cpp"
+    "engine/translations.cpp"
+    "engine/TTripwire.cpp"
+    "engine/TWall.cpp"
+    "engine/zdrv.cpp"
+    "port/pbmsg_font.c"
+    "port/sc_mem.cpp"
+    "port/sc_midi.cpp"
+    "port/sc_synth.c"
+    "port/sc_options.cpp"
+    "port/sc_xpui.cpp"
+    "port/sdl_compat.cpp"
+    "port/sc_winmain.cpp"
+    "port/xp_font.c"
+)
+
+idf_component_register(SRCS ${SC_ENGINE_SRCS}
+                       INCLUDE_DIRS "engine" "port"
+                       REQUIRES sc_port)
+
+# C++17 for the decompiled sources, -O2 already set globally by IDF PERF mode.
+target_compile_options(${COMPONENT_LIB} PRIVATE
+                       $<$<COMPILE_LANGUAGE:CXX>:-std=gnu++17>
+                       -Wno-narrowing
+                       -Wno-parentheses
+                       -Wno-write-strings
+                       -Wno-format-security
+                       -Wno-unused-parameter
+                       -Wno-missing-field-initializers)

@@ -1,0 +1,28 @@
+# ESP-IDF build outputs
+build/
+sdkconfig
+sdkconfig.old
+managed_components/
+dependencies.lock
+
+# Editor / OS
+.vscode/
+.DS_Store
+
+# Host preview / test harness build outputs
+tools/*/out/
+__pycache__/
+*.pyc
+
+# Upstream PC reference sources (github.com/k4zmu2a/SpaceCadetPinball);
+# not required to build the ESP32-P4 port.
+decomp/
+
+# Proprietary game data - supply your own copy (see spiffs/README.txt)
+spiffs/PINBALL.DAT
+spiffs/CADET.DAT
+spiffs/DEMO.DAT
+spiffs/*.MID
+spiffs/sound/
+spiffs/SOUND/
+game_extras/
